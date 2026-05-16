@@ -1,0 +1,44 @@
+EMPLOYMENT AGREEMENT
+
+This Employment Agreement ("Agreement") is entered into as of January 15, 2024, between Nexora Technologies, Inc., a Delaware corporation ("Company"), and Jordan Mercer ("Employee").
+
+1. POSITION AND DUTIES
+
+Employee is hired as Senior Software Engineer. Employee agrees to devote full working time and attention to the Company and to perform all duties as assigned by management. The Company reserves the right to change Employee's title, duties, and reporting structure at its sole discretion without notice or compensation adjustment.
+
+2. COMPENSATION
+
+Employee shall receive a base salary of $145,000 per year, payable bi-weekly. The Company may, at its sole discretion, adjust Employee's salary at any time. All compensation is subject to applicable tax withholdings. Employee shall not be entitled to any guaranteed bonus, profit sharing, or equity participation.
+
+3. INTELLECTUAL PROPERTY ASSIGNMENT
+
+Employee agrees that all work product, inventions, discoveries, developments, software, code, designs, writings, and any other materials created by Employee, whether during or outside of working hours, whether or not using Company equipment or resources, and whether or not related to the Company's business, shall be the sole and exclusive property of the Company. Employee hereby irrevocably assigns all right, title, and interest in all such work product to the Company. Employee waives all moral rights in such work product to the fullest extent permitted by law.
+
+4. NON-COMPETE AND NON-SOLICITATION
+
+For a period of three (3) years following the termination of employment for any reason, Employee shall not, directly or indirectly, anywhere in the world: (a) engage in, own, manage, operate, control, or participate in any business that competes with the Company in any market the Company operates in or has plans to operate in; (b) solicit or hire any current or former employee of the Company; (c) solicit or do business with any current or former customer of the Company. Employee acknowledges that this restriction is reasonable and necessary to protect the Company's legitimate business interests.
+
+5. CONFIDENTIALITY
+
+During and after employment, Employee shall not disclose any confidential or proprietary information of the Company to any third party. Confidential information includes all business, technical, financial, and operational information relating to the Company, whether or not marked as confidential. This obligation has no expiration date.
+
+6. TERMINATION
+
+The Company may terminate Employee's employment at any time, with or without cause, and with or without notice. In the event of termination, Employee shall receive only accrued but unpaid base salary through the date of termination. Employee shall not be entitled to any additional compensation, severance pay, or benefits upon termination for any reason, including termination without cause.
+
+7. DISPUTE RESOLUTION
+
+Any dispute arising out of or relating to this Agreement shall be resolved by binding arbitration conducted by a single arbitrator selected by the Company. The arbitration shall be held in San Francisco, California. Employee waives the right to a jury trial and the right to participate in any class action proceeding. The decision of the arbitrator shall be final and binding. All arbitration costs shall be split equally between the parties regardless of outcome.
+
+8. ENTIRE AGREEMENT
+
+This Agreement constitutes the entire agreement between the parties and supersedes all prior agreements. This Agreement may be amended only by a written instrument signed by both parties. If any provision of this Agreement is found unenforceable, the remaining provisions shall continue in full force and effect.
+
+Employee acknowledges that they have read and understood this Agreement.
+
+Jordan Mercer
+Date: January 15, 2024
+
+Nexora Technologies, Inc.
+By: Sandra Voss, Chief People Officer
+Date: January 15, 2024

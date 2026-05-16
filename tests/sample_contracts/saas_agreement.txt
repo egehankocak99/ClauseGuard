@@ -1,0 +1,45 @@
+SOFTWARE AS A SERVICE SUBSCRIPTION AGREEMENT
+
+This SaaS Subscription Agreement ("Agreement") is entered into as of March 1, 2024, between DataStream Labs, Inc. ("Provider") and Meridian Financial Partners LLC ("Customer").
+
+1. SERVICES
+
+Provider agrees to make available to Customer its cloud-based analytics platform, DataStream Pro (the "Service"), via internet access. Provider reserves the right to modify, suspend, or discontinue any feature of the Service at any time without prior notice and without liability to Customer. Provider does not warrant that the Service will meet Customer's requirements or be available without interruption.
+
+2. FEES AND PAYMENT
+
+Customer shall pay Provider a monthly subscription fee of $8,500, invoiced on the first day of each month. Payment is due within fifteen (15) days of invoice. Late payments accrue interest at 2% per month. Provider may suspend access to the Service immediately upon any late payment without notice. All fees are non-refundable under any circumstances, including termination or Service unavailability.
+
+3. AUTO-RENEWAL
+
+This Agreement shall automatically renew for successive one-year terms unless Customer provides written notice of cancellation. Such cancellation notice must be received by Provider no later than ninety (90) days prior to the end of the current term. If Customer fails to provide timely notice, Customer shall be bound to pay all fees for the renewed term regardless of whether Customer uses the Service. Provider shall have no obligation to notify Customer of an upcoming auto-renewal.
+
+4. INDEMNIFICATION
+
+Customer shall indemnify, defend, and hold harmless Provider and its officers, directors, employees, agents, and successors from and against any and all claims, damages, losses, costs, and expenses (including reasonable attorneys' fees) arising out of or relating to: (a) Customer's use of the Service; (b) Customer's data; (c) any breach of this Agreement by Customer; (d) any third-party claims related to outputs or decisions made using the Service; or (e) any allegation that Customer's use of the Service violated applicable law. Provider's indemnification obligations to Customer are expressly excluded.
+
+5. INTELLECTUAL PROPERTY
+
+All right, title, and interest in and to the Service, including all software, algorithms, models, documentation, and enhancements, remain exclusively with Provider. Customer grants Provider a perpetual, irrevocable, royalty-free license to use, analyze, and incorporate Customer's data, usage patterns, and feedback to improve Provider's products and services, including for training machine learning models. Customer shall not reverse engineer or decompile the Service.
+
+6. WARRANTIES AND DISCLAIMERS
+
+THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT ANY WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. PROVIDER DOES NOT WARRANT THAT THE SERVICE WILL BE ERROR-FREE, SECURE, OR CONTINUOUSLY AVAILABLE.
+
+7. LIMITATION OF LIABILITY
+
+IN NO EVENT SHALL PROVIDER BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING OUT OF OR RELATED TO THIS AGREEMENT OR THE SERVICE, REGARDLESS OF THE FORM OF ACTION AND WHETHER PROVIDER HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. TO THE FULLEST EXTENT PERMITTED BY LAW, PROVIDER'S TOTAL CUMULATIVE LIABILITY FOR ANY CLAIMS ARISING FROM THIS AGREEMENT, WHETHER IN CONTRACT, TORT, OR OTHERWISE, SHALL NOT BE LIMITED IN ANY WAY, AND CUSTOMER WAIVES ANY CLAIM THAT SUCH ABSENCE OF CAP IS UNREASONABLE.
+
+8. GOVERNING LAW
+
+This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to conflict of law principles. Any legal action shall be brought exclusively in the state or federal courts located in Wilmington, Delaware.
+
+9. CONFIDENTIALITY
+
+Each party agrees to keep confidential the other party's proprietary information. However, Provider may disclose Customer's usage data and aggregate metrics to third parties without restriction, provided such disclosure does not identify Customer by name.
+
+10. TERMINATION
+
+Provider may terminate this Agreement at any time for any reason with thirty (30) days' written notice. Customer may only terminate this Agreement in the event of Provider's uncured material breach, following ninety (90) days' written notice. Upon any termination, Provider shall delete all Customer data within thirty (30) days and shall have no obligation to provide data export functionality.
+
+This Agreement is effective upon Customer's electronic acceptance or first use of the Service.

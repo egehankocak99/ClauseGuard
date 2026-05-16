@@ -1,0 +1,47 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+
+This Non-Disclosure Agreement ("Agreement") is entered into as of February 10, 2024, between Arcturus Ventures LLC ("Party A") and Solstice Dynamics Inc. ("Party B"), collectively the "Parties."
+
+1. PURPOSE
+
+The Parties wish to explore a potential business partnership involving proprietary technology integration. In connection with this exploration, each Party may disclose confidential information to the other. This Agreement governs the treatment of such information.
+
+2. DEFINITION OF CONFIDENTIAL INFORMATION
+
+"Confidential Information" means any and all information disclosed by one Party to the other, in any form or medium, that relates in any way to the disclosing Party's business, technology, operations, personnel, customers, finances, strategies, research, development, products, services, or affairs. Confidential Information includes, but is not limited to, trade secrets, source code, algorithms, business plans, financial projections, customer lists, marketing strategies, technical specifications, and all notes, summaries, or analyses derived therefrom. Confidential Information includes all information disclosed before, on, or after the date of this Agreement. There is no requirement that information be marked as confidential for it to be covered under this Agreement.
+
+3. OBLIGATIONS OF RECEIVING PARTY
+
+The receiving Party agrees to: (a) hold all Confidential Information in strict confidence; (b) not disclose Confidential Information to any third party without prior written consent of the disclosing Party; (c) use Confidential Information solely for evaluating the potential business relationship described in Section 1; (d) limit access to Confidential Information to employees who have a need to know; and (e) protect Confidential Information with at least the same degree of care used for its own confidential information.
+
+4. CONFIDENTIALITY OBLIGATIONS — DURATION
+
+The receiving Party's obligations of confidentiality under this Agreement shall remain in full force and effect indefinitely and shall survive the termination or expiration of this Agreement for any reason. There is no sunset provision on these obligations. The Parties acknowledge and agree that no limitation period shall apply to the confidentiality obligations set forth herein.
+
+5. PERMITTED DISCLOSURES
+
+Notwithstanding Section 3, the receiving Party may disclose Confidential Information if required to do so by applicable law, regulation, or court order, provided that the receiving Party provides the disclosing Party with prompt written notice of such requirement to the extent legally permitted.
+
+6. RETURN OF INFORMATION
+
+Upon written request by the disclosing Party or upon termination of this Agreement, the receiving Party shall promptly return or destroy all tangible materials containing Confidential Information.
+
+7. REMEDIES
+
+The Parties acknowledge that any breach of this Agreement may cause irreparable harm for which monetary damages may be an inadequate remedy. Accordingly, the disclosing Party shall be entitled to seek equitable relief, including injunction and specific performance, in addition to all other available remedies.
+
+8. GOVERNING LAW
+
+This Agreement shall be governed by and construed in accordance with the laws of the State of New York.
+
+9. ENTIRE AGREEMENT
+
+This Agreement constitutes the entire agreement between the Parties with respect to the subject matter hereof and supersedes all prior agreements.
+
+ARCTURUS VENTURES LLC
+By: Rachel Kim, Managing Director
+Date: February 10, 2024
+
+SOLSTICE DYNAMICS INC.
+By: Marcus Webb, CEO
+Date: February 10, 2024

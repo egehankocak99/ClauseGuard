@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClauseGuard — AI Contract Risk Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #181c27;
+      --surface2: #1f2433;
+      --border: #2a3045;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-dim: rgba(245, 158, 11, 0.15);
+      --text: #f1f5f9;
+      --text-muted: #8b99b5;
+      --low: #22c55e;
+      --medium: #f59e0b;
+      --high: #ef4444;
+      --critical: #dc2626;
+      --critical-bg: rgba(220, 38, 38, 0.12);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--gold);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .logo h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: -2px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .status-badge {
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      padding: 64px 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      background: var(--surface);
+      margin-bottom: 32px;
+    }
+
+    .upload-zone:hover, .upload-zone.drag-over {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .upload-icon { font-size: 48px; margin-bottom: 16px; }
+
+    .upload-zone h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .upload-zone p { color: var(--text-muted); font-size: 0.9rem; }
+
+    .upload-zone input { display: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0f1117;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--gold-light); }
+
+    .btn-secondary {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) { border-color: var(--gold); }
+
+    .btn-danger {
+      background: var(--critical);
+      color: #fff;
+    }
+
+    .progress-track {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 40px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .step-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step.active .step-dot {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      color: var(--gold);
+      animation: pulse 1.4s infinite;
+    }
+
+    .step.done .step-dot {
+      border-color: var(--low);
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--low);
+    }
+
+    .step-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .step.active .step-label { color: var(--gold); }
+    .step.done .step-label { color: var(--low); }
+
+    .step-connector {
+      flex: 1;
+      height: 2px;
+      background: var(--border);
+      margin-top: -26px;
+    }
+
+    .step-connector.done { background: var(--low); }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+      50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .risk-gauge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px;
+    }
+
+    .gauge-circle {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 8px solid var(--border);
+      margin-bottom: 16px;
+      transition: border-color 0.4s;
+    }
+
+    .gauge-score {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .gauge-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .risk-LOW { background: rgba(34, 197, 94, 0.15); color: var(--low); }
+    .risk-MEDIUM { background: rgba(245, 158, 11, 0.15); color: var(--medium); }
+    .risk-HIGH { background: rgba(239, 68, 68, 0.15); color: var(--high); }
+    .risk-CRITICAL { background: var(--critical-bg); color: var(--critical); }
+
+    .summary-card {
+      background: linear-gradient(135deg, var(--surface) 0%, rgba(245, 158, 11, 0.05) 100%);
+    }
+
+    .clause-card {
+      border-left: 4px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      padding: 16px;
+      margin-bottom: 10px;
+      background: var(--surface2);
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .clause-card.risk-LOW { border-left-color: var(--low); }
+    .clause-card.risk-MEDIUM { border-left-color: var(--medium); }
+    .clause-card.risk-HIGH { border-left-color: var(--high); }
+    .clause-card.risk-CRITICAL { border-left-color: var(--critical); background: var(--critical-bg); }
+
+    .clause-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .clause-title-text {
+      font-weight: 600;
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .clause-body {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .clause-body.open { display: block; }
+
+    .clause-concerns {
+      margin-top: 10px;
+      padding-left: 16px;
+    }
+
+    .clause-concerns li {
+      font-size: 0.82rem;
+      color: var(--high);
+      margin-bottom: 4px;
+    }
+
+    .missing-card {
+      background: var(--critical-bg);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .missing-card h4 { font-size: 0.875rem; font-weight: 600; color: var(--high); margin-bottom: 4px; }
+    .missing-card p { font-size: 0.82rem; color: var(--text-muted); }
+
+    .rec-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rec-item:last-child { border-bottom: none; }
+
+    .priority-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .rec-content h4 { font-size: 0.875rem; font-weight: 600; margin-bottom: 4px; }
+    .rec-content p { font-size: 0.82rem; color: var(--text-muted); }
+
+    .checkpoint-panel {
+      background: var(--critical-bg);
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .checkpoint-panel h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--high);
+      margin-bottom: 8px;
+    }
+
+    .checkpoint-panel p { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 20px; }
+
+    .checkpoint-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+    textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      resize: vertical;
+      margin-bottom: 16px;
+    }
+
+    textarea:focus { outline: none; border-color: var(--gold); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .meta-row:last-child { border-bottom: none; }
+    .meta-key { color: var(--text-muted); }
+    .meta-val { font-weight: 600; }
+
+    .hidden { display: none !important; }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .section-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">⚖</div>
+    <div>
+      <h1>ClauseGuard</h1>
+      <span>AI Contract Risk Intelligence</span>
+    </div>
+  </div>
+  <div class="status-badge" id="connection-status">● Connecting…</div>
+</header>
+
+<main>
+  <div id="upload-section">
+    <div class="upload-zone" id="drop-zone">
+      <div class="upload-icon">📄</div>
+      <h2>Drop your contract here</h2>
+      <p>PDF or plain text (.txt) — Employment, SaaS, NDA, Vendor, B2B</p>
+      <br />
+      <label class="btn btn-primary" style="margin-top: 4px;">
+        Select File
+        <input type="file" id="file-input" accept=".pdf,.txt" />
+      </label>
+    </div>
+  </div>
+
+  <div id="progress-section" class="hidden">
+    <div class="progress-track" id="step-track">
+      <div class="step" id="step-ingest">
+        <div class="step-dot">1</div>
+        <div class="step-label">Ingesting</div>
+      </div>
+      <div class="step-connector" id="conn-1"></div>
+      <div class="step" id="step-extract">
+        <div class="step-dot">2</div>
+        <div class="step-label">Extracting</div>
+      </div>
+      <div class="step-connector" id="conn-2"></div>
+      <div class="step" id="step-risk">
+        <div class="step-dot">3</div>
+        <div class="step-label">Assessing Risk</div>
+      </div>
+      <div class="step-connector" id="conn-3"></div>
+      <div class="step" id="step-gaps">
+        <div class="step-dot">4</div>
+        <div class="step-label">Identifying Gaps</div>
+      </div>
+      <div class="step-connector" id="conn-4"></div>
+      <div class="step" id="step-report">
+        <div class="step-dot">5</div>
+        <div class="step-label">Generating Report</div>
+      </div>
+    </div>
+
+    <div style="text-align: center; padding: 20px; color: var(--text-muted); font-size: 0.875rem;">
+      <span class="spinner"></span>
+      <span id="progress-label" style="margin-left: 10px;">Analyzing contract…</span>
+    </div>
+  </div>
+
+  <div id="checkpoint-section" class="hidden">
+    <div class="checkpoint-panel">
+      <h2>⚠ Human Review Required</h2>
+      <p>This contract contains one or more CRITICAL risk clauses. Please review the flagged issues below before the agent proceeds to generate recommendations and the final report.</p>
+
+      <div id="checkpoint-clauses" style="margin-bottom: 20px;"></div>
+
+      <textarea id="reviewer-notes" rows="3" placeholder="Add review notes or instructions for the agent (optional)…"></textarea>
+
+      <div class="checkpoint-actions">
+        <button class="btn btn-primary" id="btn-approve">Approve & Continue Analysis</button>
+        <button class="btn btn-danger" id="btn-reject">Reject — Stop Analysis</button>
+        <span id="resume-spinner" class="hidden"><span class="spinner"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="report-section" class="hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
+      <h2 class="section-heading" style="margin-bottom: 0;">Risk Report</h2>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-secondary" id="btn-export">⬇ Export JSON</button>
+        <button class="btn btn-secondary" id="btn-new">+ New Analysis</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="align-items: center; display: flex; flex-direction: column;">
+        <div class="risk-gauge">
+          <div class="gauge-circle" id="gauge-circle">
+            <div class="gauge-score" id="gauge-score">—</div>
+            <div class="gauge-label">Risk Score</div>
+          </div>
+          <div id="overall-risk-badge"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📋 Contract Details</div>
+        <div id="meta-table"></div>
+      </div>
+    </div>
+
+    <div class="card summary-card">
+      <div class="card-title">💡 Executive Summary</div>
+      <p id="executive-summary" style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.7;"></p>
+    </div>
+
+    <hr class="divider" />
+
+    <h3 class="section-heading">Clause Analysis</h3>
+    <div id="clause-list"></div>
+
+    <hr class="divider" />
+
+    <h3 class="section-heading">Missing Clauses</h3>
+    <div id="missing-list"></div>
+
+    <hr class="divider" />
+
+    <h3 class="section-heading">Prioritized Recommendations</h3>
+    <div id="rec-list" class="card"></div>
+  </div>
+
+  <div id="error-section" class="hidden">
+    <div class="card" style="border-color: var(--critical);">
+      <div class="card-title" style="color: var(--high);">⚠ Analysis Failed</div>
+      <p id="error-message" style="color: var(--text-muted); font-size: 0.875rem;"></p>
+      <br />
+      <button class="btn btn-secondary" id="btn-retry">Try Again</button>
+    </div>
+  </div>
+</main>
+
+<script>
+  const API = 'http://localhost:8000';
+  let currentThreadId = null;
+  let currentReport = null;
+
+  const $ = id => document.getElementById(id);
+
+  async function checkHealth() {
+    try {
+      const r = await fetch(`${API}/health`);
+      const d = await r.json();
+      $('connection-status').textContent = d.status === 'ok' ? '● Connected' : '● Error';
+      $('connection-status').style.color = d.status === 'ok' ? 'var(--low)' : 'var(--high)';
+    } catch {
+      $('connection-status').textContent = '● Offline';
+      $('connection-status').style.color = 'var(--high)';
+    }
+  }
+
+  checkHealth();
+
+  const dropZone = $('drop-zone');
+  const fileInput = $('file-input');
+
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) handleFile(file);
+  });
+
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files[0]) handleFile(fileInput.files[0]);
+  });
+
+  function show(id) { $(id).classList.remove('hidden'); }
+  function hide(id) { $(id).classList.add('hidden'); }
+
+  function setStep(stepId, state) {
+    const el = $(stepId);
+    el.classList.remove('active', 'done');
+    if (state) el.classList.add(state);
+  }
+
+  function setConnector(id, done) {
+    const el = $(id);
+    if (done) el.classList.add('done');
+    else el.classList.remove('done');
+  }
+
+  function simulateProgress(callback) {
+    const steps = [
+      { step: 'step-ingest', conn: null, label: 'Ingesting contract…', delay: 400 },
+      { step: 'step-extract', conn: 'conn-1', label: 'Extracting clauses…', delay: 600 },
+      { step: 'step-risk', conn: 'conn-2', label: 'Assessing risk…', delay: 800 },
+      { step: 'step-gaps', conn: 'conn-3', label: 'Identifying gaps…', delay: 1000 },
+      { step: 'step-report', conn: 'conn-4', label: 'Generating report…', delay: 1200 },
+    ];
+
+    let i = 0;
+    const prev = [null, 'step-ingest', 'step-extract', 'step-risk', 'step-gaps'];
+
+    function tick() {
+      if (i >= steps.length) {
+        callback && callback();
+        return;
+      }
+      if (prev[i]) setStep(prev[i], 'done');
+      if (steps[i].conn) setConnector(steps[i].conn, true);
+      setStep(steps[i].step, 'active');
+      $('progress-label').textContent = steps[i].label;
+      i++;
+    }
+
+    tick();
+    return setInterval(tick, 1800);
+  }
+
+  async function handleFile(file) {
+    hide('upload-section');
+    hide('error-section');
+    hide('checkpoint-section');
+    hide('report-section');
+    show('progress-section');
+
+    const interval = simulateProgress();
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    let data;
+    try {
+      const res = await fetch(`${API}/analyze`, { method: 'POST', body: formData });
+      data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Server error');
+    } catch (err) {
+      clearInterval(interval);
+      hide('progress-section');
+      $('error-message').textContent = err.message;
+      show('error-section');
+      return;
+    }
+
+    clearInterval(interval);
+    ['step-ingest','step-extract','step-risk','step-gaps','step-report'].forEach(s => setStep(s, 'done'));
+    ['conn-1','conn-2','conn-3','conn-4'].forEach(c => setConnector(c, true));
+
+    currentThreadId = data.thread_id;
+
+    if (data.status === 'awaiting_review') {
+      hide('progress-section');
+      renderCheckpoint(data.partial_state);
+      show('checkpoint-section');
+    } else if (data.status === 'completed') {
+      hide('progress-section');
+      currentReport = data.report;
+      renderReport(data.report);
+      show('report-section');
+    }
+  }
+
+  function renderCheckpoint(partial) {
+    const container = $('checkpoint-clauses');
+    container.innerHTML = '';
+    const criticals = (partial.risk_assessments || []).filter(a => a.risk_level === 'CRITICAL');
+
+    if (criticals.length === 0) {
+      container.innerHTML = '<p style="color: var(--text-muted); font-size: 0.875rem;">Risk assessment details unavailable.</p>';
+      return;
+    }
+
+    criticals.forEach(a => {
+      const div = document.createElement('div');
+      div.style.cssText = 'background: rgba(0,0,0,0.2); border-radius: 8px; padding: 12px; margin-bottom: 10px;';
+      div.innerHTML = `
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+          <span class="risk-badge risk-CRITICAL">CRITICAL</span>
+          <strong style="font-size: 0.875rem;">${esc(a.clause_title)}</strong>
+          <span style="color:var(--text-muted); font-size:0.8rem;">${esc(a.clause_category)}</span>
+        </div>
+        <p style="font-size: 0.82rem; color: var(--text-muted);">${esc(a.risk_reason)}</p>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  $('btn-approve').addEventListener('click', async () => {
+    await resumeAnalysis(true);
+  });
+
+  $('btn-reject').addEventListener('click', async () => {
+    await resumeAnalysis(false);
+  });
+
+  async function resumeAnalysis(approved) {
+    $('btn-approve').disabled = true;
+    $('btn-reject').disabled = true;
+    show('resume-spinner');
+
+    const notes = $('reviewer-notes').value;
+
+    let data;
+    try {
+      const res = await fetch(`${API}/resume`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ thread_id: currentThreadId, approved, notes }),
+      });
+      data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Resume failed');
+    } catch (err) {
+      hide('resume-spinner');
+      $('btn-approve').disabled = false;
+      $('btn-reject').disabled = false;
+      alert('Error resuming analysis: ' + err.message);
+      return;
+    }
+
+    hide('checkpoint-section');
+    hide('resume-spinner');
+
+    if (data.status === 'rejected') {
+      $('error-message').textContent = 'Analysis rejected by reviewer. No report was generated.';
+      show('error-section');
+      return;
+    }
+
+    currentReport = data.report;
+    renderReport(data.report);
+    show('report-section');
+  }
+
+  function riskColor(level) {
+    return { LOW: 'var(--low)', MEDIUM: 'var(--medium)', HIGH: 'var(--high)', CRITICAL: 'var(--critical)' }[level] || 'var(--text-muted)';
+  }
+
+  function esc(str) {
+    if (!str) return '';
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function renderReport(report) {
+    if (!report) return;
+
+    const score = report.overall_risk_score || 0;
+    const level = report.overall_risk_level || 'MEDIUM';
+
+    $('gauge-score').textContent = score;
+    $('gauge-score').style.color = riskColor(level);
+    $('gauge-circle').style.borderColor = riskColor(level);
+    $('overall-risk-badge').innerHTML = `<span class="risk-badge risk-${level}">${level}</span>`;
+
+    $('executive-summary').textContent = report.executive_summary || '';
+
+    const meta = $('meta-table');
+    meta.innerHTML = '';
+    const rows = [
+      ['Contract Type', report.contract_type],
+      ['Clauses Found', report.total_clauses_found],
+      ['Missing Clauses', (report.missing_clauses || []).length],
+      ['Recommendations', (report.prioritized_recommendations || []).length],
+      ['Analyzed At', new Date(report.analyzed_at).toLocaleString()],
+    ];
+    rows.forEach(([k, v]) => {
+      const row = document.createElement('div');
+      row.className = 'meta-row';
+      row.innerHTML = `<span class="meta-key">${k}</span><span class="meta-val">${esc(String(v))}</span>`;
+      meta.appendChild(row);
+    });
+
+    const clauseList = $('clause-list');
+    clauseList.innerHTML = '';
+    (report.clause_analyses || []).forEach(ca => {
+      const div = document.createElement('div');
+      div.className = `clause-card risk-${ca.risk_level}`;
+      div.innerHTML = `
+        <div class="clause-header">
+          <span class="clause-title-text">${esc(ca.clause.title)}</span>
+          <span class="risk-badge risk-${ca.risk_level}">${ca.risk_level}</span>
+          <span style="color:var(--text-muted); font-size:0.78rem; white-space:nowrap;">${esc(ca.clause.category)}</span>
+        </div>
+        <div class="clause-body">
+          <p style="margin-bottom:8px;">${esc(ca.risk_reason)}</p>
+          ${ca.specific_concerns && ca.specific_concerns.length > 0
+            ? `<ul class="clause-concerns">${ca.specific_concerns.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`
+            : ''}
+          ${ca.clause.text ? `<details style="margin-top:10px;"><summary style="cursor:pointer;color:var(--text-muted);font-size:0.8rem;">View clause text</summary><pre style="white-space:pre-wrap;font-size:0.78rem;color:var(--text-muted);margin-top:8px;">${esc(ca.clause.text)}</pre></details>` : ''}
+        </div>
+      `;
+      div.addEventListener('click', () => {
+        const body = div.querySelector('.clause-body');
+        body.classList.toggle('open');
+      });
+      clauseList.appendChild(div);
+    });
+
+    const missingList = $('missing-list');
+    missingList.innerHTML = '';
+    if ((report.missing_clauses || []).length === 0) {
+      missingList.innerHTML = '<p style="color: var(--text-muted); font-size: 0.875rem;">No missing standard clauses identified.</p>';
+    } else {
+      report.missing_clauses.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'missing-card';
+        div.innerHTML = `<h4>${esc(m.clause_name)}</h4><p>${esc(m.reason)}</p>`;
+        missingList.appendChild(div);
+      });
+    }
+
+    const recList = $('rec-list');
+    recList.innerHTML = '';
+    if ((report.prioritized_recommendations || []).length === 0) {
+      recList.innerHTML = '<p style="color: var(--text-muted); font-size: 0.875rem;">No recommendations generated.</p>';
+    } else {
+      report.prioritized_recommendations.forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'rec-item';
+        div.innerHTML = `
+          <div class="priority-badge">${r.priority}</div>
+          <div class="rec-content">
+            <h4>${esc(r.clause_category)} — ${esc(r.issue)}</h4>
+            <p>${esc(r.recommendation_text)}</p>
+          </div>
+        `;
+        recList.appendChild(div);
+      });
+    }
+  }
+
+  $('btn-export').addEventListener('click', () => {
+    if (!currentReport) return;
+    const blob = new Blob([JSON.stringify(currentReport, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `clauseguard-report-${currentThreadId || 'export'}.json`;
+    a.click();
+  });
+
+  $('btn-new').addEventListener('click', () => {
+    currentThreadId = null;
+    currentReport = null;
+    fileInput.value = '';
+    ['step-ingest','step-extract','step-risk','step-gaps','step-report'].forEach(s => setStep(s, null));
+    ['conn-1','conn-2','conn-3','conn-4'].forEach(c => setConnector(c, false));
+    hide('report-section');
+    hide('error-section');
+    hide('checkpoint-section');
+    hide('progress-section');
+    show('upload-section');
+  });
+
+  $('btn-retry').addEventListener('click', () => {
+    hide('error-section');
+    show('upload-section');
+  });
+</script>
+</body>
+</html>
